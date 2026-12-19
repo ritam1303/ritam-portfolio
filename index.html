@@ -7,7 +7,7 @@
 <meta name="description" content="Ritam Ganguli builds apps, admin panels and websites for early-stage founders in Bengaluru. Fixed scope, fixed quote, live work you can open.">
 <meta property="og:title" content="Ritam Ganguli, builder">
 <meta property="og:description" content="I build the first real version of a founder's product: app, admin panel and website. See the live work.">
-<meta name="claude:search" content="A bold one-page site for an independent product engineer in Bengaluru who builds apps, admin panels and websites for early-stage founders at a fixed scope and price. It shows a comparison with agencies and freelancers, two live case studies with key facts, three ways to work together, a week-by-week process, a quick picker that drafts a WhatsApp message about your project, website samples and a FAQ. Vermilion hero with big black type over stacked product screenshots, then clean white sections.">
+<meta name="claude:search" content="A bold one-page site for an independent product engineer in Bengaluru who builds apps, admin panels and websites for early-stage founders at a fixed scope and price. It shows a comparison with agencies and freelancers, two live case studies with key facts, three ways to work together, a week-by-week process, an enquiry form that sends your project details, website samples and a FAQ. Vermilion hero with big black type over stacked product screenshots, then clean white sections.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -277,40 +277,67 @@ nav .l a.btn{min-height:42px;padding:0 18px;font-size:15px;background:var(--hot)
 .ch span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:15px;cursor:pointer;transition:background .15s ease,color .15s ease}
 .ch input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .box textarea{width:100%;min-height:90px;font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
-.out{margin-top:18px;font-size:14.5px;color:var(--soft);background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;white-space:pre-wrap}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.f span{display:block;font-weight:600;margin-bottom:8px}
+.f input{width:100%;min-height:48px;font:16px Inter,sans-serif;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.f input:focus-visible,.box textarea:focus-visible{outline:3px solid var(--hot);outline-offset:1px}
+.f input[aria-invalid=true]{border-color:#d92d20}
+.err{color:#d92d20;font-size:14.5px;margin:14px 0 0;min-height:1em}
+.note2{font-size:13.5px;color:var(--soft);margin:10px 0 0;text-align:center}
+.btn[disabled]{opacity:.6;cursor:wait}
+.done b{display:block;font:700 24px "Inter Tight",Inter,sans-serif;margin-bottom:8px}
+.done p{margin:0;color:var(--soft)}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
 .box .btn{width:100%;margin-top:16px;background:var(--hot);color:var(--hotink)}
 @media(max-width:900px){.start .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band start" id="start"><div class="wrap">
   <div>
     <h2 class="h2">Tell me what you're building</h2>
-    <p class="lead">Pick what fits, add a line about the idea, and it turns into a WhatsApp message to me. I'll reply with questions or a time to talk.</p>
-    <p class="lead" style="font-size:16px">Prefer to call? +91 70005 22673</p>
+    <p class="lead">Answer a few quick questions and I'll get back to you with questions, a rough plan or a time to talk.</p>
+    <p class="lead" style="font-size:16px">Prefer to talk? WhatsApp or call +91 70005 22673</p>
   </div>
-  <form class="box" id="pick">
+  <form class="box" id="enq" novalidate>
+    <div class="two">
+      <label class="f"><span>Your name</span><input id="q_name" name="name" type="text" autocomplete="name" required></label>
+      <label class="f"><span>Email or WhatsApp number</span><input id="q_contact" name="contact" type="text" autocomplete="email" required></label>
+    </div>
     <fieldset><legend>What do you need?</legend><div class="ch">
-      <label><input type="checkbox" id="n1" value="an Android app"><span>Android app</span></label>
-      <label><input type="checkbox" id="n2" value="a web app"><span>Web app</span></label>
-      <label><input type="checkbox" id="n3" value="an admin panel"><span>Admin panel</span></label>
-      <label><input type="checkbox" id="n4" value="a website"><span>Website</span></label>
-      <label><input type="checkbox" id="n5" value="help with an existing app"><span>Fix or extend an app</span></label>
+      <label><input type="checkbox" id="n1" value="Android app"><span>Android app</span></label>
+      <label><input type="checkbox" id="n2" value="Web app"><span>Web app</span></label>
+      <label><input type="checkbox" id="n3" value="Admin panel"><span>Admin panel</span></label>
+      <label><input type="checkbox" id="n4" value="Website"><span>Website</span></label>
+      <label><input type="checkbox" id="n5" value="Fix or extend an app"><span>Fix or extend an app</span></label>
     </div></fieldset>
     <fieldset><legend>Where are you now?</legend><div class="ch">
-      <label><input type="radio" name="st" id="s1" value="just an idea" checked><span>Just an idea</span></label>
-      <label><input type="radio" name="st" id="s2" value="designs or a clear plan"><span>Designs or a plan</span></label>
-      <label><input type="radio" name="st" id="s3" value="an app that needs work"><span>App already exists</span></label>
+      <label><input type="radio" name="st" id="s1" value="Just an idea"><span>Just an idea</span></label>
+      <label><input type="radio" name="st" id="s2" value="Designs or a plan"><span>Designs or a plan</span></label>
+      <label><input type="radio" name="st" id="s3" value="App already exists"><span>App already exists</span></label>
     </div></fieldset>
     <fieldset><legend>When do you want to launch?</legend><div class="ch">
-      <label><input type="radio" name="wh" id="w1" value="as soon as possible"><span>ASAP</span></label>
-      <label><input type="radio" name="wh" id="w2" value="in 1 to 3 months" checked><span>1 to 3 months</span></label>
-      <label><input type="radio" name="wh" id="w3" value="I'm still exploring"><span>Just exploring</span></label>
+      <label><input type="radio" name="wh" id="w1" value="As soon as possible"><span>ASAP</span></label>
+      <label><input type="radio" name="wh" id="w2" value="In 1 to 3 months"><span>1 to 3 months</span></label>
+      <label><input type="radio" name="wh" id="w3" value="Just exploring"><span>Just exploring</span></label>
     </div></fieldset>
-    <fieldset style="margin:0"><legend><label for="idea">Your idea in a line</label></legend>
-      <textarea id="idea" placeholder="For example: an app where dairy centres record milk and pay farmers"></textarea>
+    <fieldset><legend>Rough budget</legend><div class="ch">
+      <label><input type="radio" name="bd" id="b1" value="Under 1 lakh"><span>Under ₹1 lakh</span></label>
+      <label><input type="radio" name="bd" id="b2" value="1 to 3 lakh"><span>₹1–3 lakh</span></label>
+      <label><input type="radio" name="bd" id="b3" value="3 to 8 lakh"><span>₹3–8 lakh</span></label>
+      <label><input type="radio" name="bd" id="b4" value="8 lakh or more"><span>₹8 lakh+</span></label>
+      <label><input type="radio" name="bd" id="b5" value="Not sure yet"><span>Not sure yet</span></label>
+    </div></fieldset>
+    <fieldset style="margin:0"><legend><label for="idea">Tell me about the idea</label></legend>
+      <textarea id="idea" placeholder="Who is it for, and what should they be able to do? For example: dairy centres record milk and pay farmers from their phone."></textarea>
     </fieldset>
-    <div class="out" id="msg"></div>
-    <a class="btn" id="send" href="https://wa.me/917000522673">Send on WhatsApp</a>
+    <input type="text" id="hp" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" id="send" type="submit">Send my enquiry</button>
+    <p class="note2">Goes straight to my inbox. No spam, no mailing list.</p>
   </form>
+  <div class="box done" id="done" hidden>
+    <b>Thanks, got it.</b>
+    <p>Your enquiry is in my inbox. I'll reply on the email or WhatsApp number you gave. If it's urgent, WhatsApp me on +91 70005 22673.</p>
+  </div>
 </div></section>
 
 <style>
@@ -403,19 +430,32 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;
 
 <script>
 {
-  const f=document.getElementById('pick'),msg=document.getElementById('msg'),send=document.getElementById('send'),idea=document.getElementById('idea');
-  const build=()=>{
-    const needs=[...f.querySelectorAll('input[type=checkbox]:checked')].map(i=>i.value);
-    const st=f.querySelector('input[name=st]:checked')?.value||'just an idea';
-    const wh=f.querySelector('input[name=wh]:checked')?.value||'';
-    let need=needs.length?needs.length>1?needs.slice(0,-1).join(', ')+' and '+needs.at(-1):needs[0]:'something built';
-    let t='Hi Ritam, I saw your site. I need '+need+'. Right now I have '+st+(wh?', and I want to launch '+wh:'')+'.';
-    if(idea.value.trim())t+='\n\nThe idea: '+idea.value.trim();
-    msg.textContent=t;
-    send.href='https://wa.me/917000522673?text='+encodeURIComponent(t);
-  };
-  f.addEventListener('input',build);f.addEventListener('change',build);f.addEventListener('submit',e=>e.preventDefault());
-  build();
+  const FORM='https://docs.google.com/forms/d/e/1FAIpQLSd3FTVdCEHvHhXaAA616pQByGhxJG3Ci1qCj4ummK-qpFrNVg/formResponse';
+  const E={name:'entry.1030670337',contact:'entry.1679022401',need:'entry.1646569918',stage:'entry.846302888',launch:'entry.373616040',budget:'entry.1496047723',idea:'entry.967022827'};
+  const f=document.getElementById('enq'),err=document.getElementById('err'),btn=document.getElementById('send'),done=document.getElementById('done');
+  const $=id=>document.getElementById(id);
+  const pick=n=>f.querySelector('input[name='+n+']:checked')?.value||'';
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();err.textContent='';
+    const name=$('q_name'),contact=$('q_contact');
+    name.removeAttribute('aria-invalid');contact.removeAttribute('aria-invalid');
+    if(!name.value.trim()){name.setAttribute('aria-invalid','true');name.focus();err.textContent='Please add your name.';return}
+    if(contact.value.trim().length<6){contact.setAttribute('aria-invalid','true');contact.focus();err.textContent='Please add an email or WhatsApp number so I can reply.';return}
+    if($('hp').value)return;
+    const d=new URLSearchParams();
+    d.append(E.name,name.value.trim());d.append(E.contact,contact.value.trim());
+    d.append(E.need,[...f.querySelectorAll('input[type=checkbox]:checked')].map(i=>i.value).join(', ')||'Not specified');
+    d.append(E.stage,pick('st')||'Not specified');d.append(E.launch,pick('wh')||'Not specified');d.append(E.budget,pick('bd')||'Not specified');
+    d.append(E.idea,$('idea').value.trim()||'Not specified');
+    btn.disabled=true;btn.textContent='Sending…';
+    try{
+      await fetch(FORM,{method:'POST',mode:'no-cors',body:d});
+      f.hidden=true;done.hidden=false;f.reset();
+    }catch(x){
+      btn.disabled=false;btn.textContent='Send my enquiry';
+      err.textContent="That didn't go through. Please WhatsApp me on +91 70005 22673 instead.";
+    }
+  });
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
