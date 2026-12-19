@@ -34,6 +34,35 @@ html{scroll-snap-type:y proximity;scroll-padding-top:66px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify alias set_config opt_out_capturing opt_in_capturing reset get_distinct_id people.set setPersonProperties".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+(function(){
+  var q=new URLSearchParams(location.search),ls={};
+  try{ls=window.localStorage}catch(e){}
+  if(q.get('me')==='1'){try{ls.setItem('pf_me','1')}catch(e){}}
+  var me=false;try{me=ls.getItem('pf_me')==='1'}catch(e){}
+  posthog.init('phc_kTjmWEJjiPtdmpyMqciznC6hZsGSWyAZeZ55n5M4fHtb',{api_host:'https://us.i.posthog.com',person_profiles:'always',capture_pageview:true,capture_pageleave:true});
+  if(me){posthog.opt_out_capturing();return}
+  posthog.register({site:'portfolio'});
+  var r=(q.get('r')||'').replace(/[^a-z0-9_-]/gi,'').slice(0,40);
+  if(!r){try{r=ls.getItem('pf_ref')||''}catch(e){}}
+  else{try{ls.setItem('pf_ref',r)}catch(e){}
+    posthog.identify('lead-'+r.toLowerCase(),{lead_ref:r.toLowerCase()});
+    posthog.capture('lead_link_opened',{lead_ref:r.toLowerCase()});}
+  if(r)posthog.register({lead_ref:r.toLowerCase()});
+  window.track=function(n,p){try{posthog.capture(n,p||{})}catch(e){}};
+  addEventListener('DOMContentLoaded',function(){
+    var seen={};
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){
+      if(!x.isIntersecting)return;var s=x.target,k=s.id||(s.className.match(/hero|sites|me|end|cmp|process/)||['section'])[0];
+      if(seen[k])return;seen[k]=1;track('section_viewed',{section:k});})},{threshold:.5});
+    document.querySelectorAll('.snap,section,header.hero').forEach(function(s){io.observe(s)});
+    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;
+      if(/wa\.me/.test(a.href))track('whatsapp_click',{where:(a.closest('section,header,footer')||{}).id||''});
+      else if(a.hostname&&a.hostname!==location.hostname)track('outbound_click',{url:a.href});});
+  });
+})();
+</script>
 </head>
 <body>
 
@@ -488,7 +517,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;
   const show=n=>{
     i=Math.max(0,Math.min(n,steps.length-1));
     steps.forEach((st,k)=>st.classList.toggle('on',k===i));
-    back.hidden=i===0;cnt.textContent='Question '+(i+1)+' of '+steps.length;
+    back.hidden=i===0;cnt.textContent='Question '+(i+1)+' of '+steps.length;window.track&&track('enquiry_step',{step:steps[i].dataset.k,n:i+1});
     prog.style.width=(i/steps.length*100)+'%';
     const first=steps[i].querySelector('input:not([type=hidden]):not(#hp),textarea');
     if(first&&(first.type==='text'||first.tagName==='TEXTAREA')&&matchMedia('(min-width:700px)').matches)first.focus({preventScroll:true});
@@ -518,7 +547,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;
     btn.disabled=true;btn.textContent='Sending…';
     try{
       await fetch(FORM,{method:'POST',mode:'no-cors',body:d});
-      steps.forEach(st=>st.classList.remove('on'));done.classList.add('on');
+      steps.forEach(st=>st.classList.remove('on'));done.classList.add('on');window.track&&track('enquiry_submitted',{stage:pick('st'),launch:pick('wh'),budget:pick('bd')});
       back.hidden=true;cnt.textContent='Sent';prog.style.width='100%';
     }catch(x){
       btn.disabled=false;btn.textContent='Send my enquiry';
