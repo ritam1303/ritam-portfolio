@@ -534,7 +534,7 @@ html.lock{overflow:hidden}
   const d=document.getElementById('book'),box=d.querySelector('.fr'),root=document.documentElement;
   document.addEventListener('click',e=>{
     const a=e.target.closest('[data-book]');if(!a)return;e.preventDefault();
-    if(!box.querySelector('iframe')){const f=document.createElement('iframe');f.title='Choose a time for your call with Ritam';f.src='https://calendar.google.com/calendar/appointments/schedules/AcZssZ01tRWf77twkrIshyAggIAMHgCS0-F1qeYQ_bdivLL-XFbGhlYJtzWRwon0kht9owOUVyFxSdSH?gv=true';box.append(f)}
+    if(!box.querySelector('iframe')){const f=document.createElement('iframe');f.title='Choose a time for your call with Ritam';f.onload=()=>box.querySelector('p')?.remove();f.src='https://calendar.google.com/calendar/appointments/schedules/AcZssZ01tRWf77twkrIshyAggIAMHgCS0-F1qeYQ_bdivLL-XFbGhlYJtzWRwon0kht9owOUVyFxSdSH?gv=true';box.append(f)}
     root.classList.add('lock');d.showModal();
   });
   d.querySelector('.x').addEventListener('click',()=>d.close());
